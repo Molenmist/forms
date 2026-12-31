@@ -249,71 +249,120 @@ function App() {
 }
 
 function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
 
-  async function submit(event) {
-    event.preventDefault();
-    setBusy(true);
-    setMessage("");
+  async function signInWithGoogle() {
+    setBusy(true);
+    setMessage("");
 
-    try {
-      const { error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
-      });
-      if (error) throw error;
-      setMessage("Signed in.");
-    } catch (error) {
-      setMessage(error.message || "Unable to sign in.");
-    } finally {
-      setBusy(false);
-    }
-  }
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: "https://form.cfrsi.in",
+      },
+    });
 
-  return (
-    <div className="login-shell">
-      <div className="login-card">
-        <Brand />
-        <div className="eyebrow">CFRSI WORKSPACE</div>
-        <h1>Sign in to manage forms</h1>
-        <p className="muted">
-          Create forms, review responses and export your data.
-        </p>
-        <form onSubmit={submit}>
-          <label>
-            Email address
-            <input
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              required
-              autoComplete="username"
-            />
-          </label>
-          <label>
-            Password
-            <input
-              type="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              required
-              autoComplete="current-password"
-            />
-          </label>
-          <button className="primary full" disabled={busy}>
-            {busy ? "Signing in…" : "Sign in"}
-          </button>
-        </form>
-        <Notice kind="error">{message}</Notice>
-        <p className="tiny muted">
-          Accounts are provisioned by your Supabase administrator.
-        </p>
-      </div>
-    </div>
-  );
+    if (error) {
+      setMessage(error.message);
+      setBusy(false);
+    }
+  }
+
+  async function submit(event) {
+    event.preventDefault();
+    setBusy(true);
+    setMessage("");
+
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+
+      if (error) throw error;
+    } catch (error) {
+      setMessage(error.message || "Unable to sign in.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="login-shell">
+      <div className="login-card">
+        <Brand />
+
+        <button
+          type="button"
+          className="secondary full"
+          disabled={busy}
+          onClick={signInWithGoogle}
+        >
+          Continue with Google
+        </button>
+
+        <div className="oauth-divider">
+          OR SIGN IN WITH EMAIL
+        </div>
+
+
+        <div className="eyebrow">CFRSI WORKSPACE</div>
+        <h1>Sign in to manage forms</h1>
+
+        <p className="muted">
+          Your secure forms and response management workspace.
+        </p>
+
+        <button
+          type="button"
+          className="secondary full"
+          disabled={busy}
+          onClick={signInWithGoogle}
+        >
+          Continue with Google
+        </button>
+
+        <div className="oauth-divider">OR SIGN IN WITH EMAIL</div>
+
+        <form onSubmit={submit}>
+          <label>
+            Email address
+            <input
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+              autoComplete="username"
+            />
+          </label>
+
+          <label>
+            Password
+            <input
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              required
+              autoComplete="current-password"
+            />
+          </label>
+
+          <button className="primary full" disabled={busy}>
+            {busy ? "Signing in…" : "Sign in"}
+          </button>
+        </form>
+
+        <Notice kind="error">{message}</Notice>
+
+        <p className="tiny muted">
+          New workspace accounts receive the Editor role automatically.
+        </p>
+      </div>
+    </div>
+  );
 }
 
 function NoRole({ message = "" }) {
