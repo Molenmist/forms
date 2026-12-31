@@ -168,4 +168,16 @@ textarea{resize:vertical}
 .editor-heading h1{font-size:25px}
 .builder-card .editor-actions{flex-direction:column-reverse;align-items:stretch}
 .builder-card .editor-actions>*{width:100%}
+/* Password recovery */
+.auth-link-row{display:flex;justify-content:flex-end;margin-top:-5px}
+.auth-link{color:#267b98;font-size:12px;font-weight:700}
+.auth-link:hover{color:#0e637d;text-decoration:underline}
+.auth-card{width:min(420px,100%);background:#fff;border:1px solid #e4ecef;border-radius:16px;padding:32px;box-shadow:0 16px 50px #193f5010}
+.auth-card h1{font:800 25px Manrope,sans-serif;margin:0 0 8px;color:#16374b}
+.auth-card p{font-size:13px;line-height:1.6;color:#748691}
+.auth-card form{display:grid;gap:16px;margin-top:24px}
+.auth-card label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#526a77}
+.auth-card .primary{width:100%}
+.auth-back{display:inline-block;margin-top:20px;color:#267b98;font-size:13px;font-weight:700}
+.auth-back:hover{text-decoration:underline}
 }
