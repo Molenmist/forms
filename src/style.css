@@ -6,3 +6,18 @@
 
 .oauth-divider::before,
 .oauth-divider::after {content: "";height: 1px;flex: 1;background: #e5edf1;}
+.spreadsheet-wrap { width: 100%; overflow: auto; background: #fff; border: 1px solid #e1e9ed; border-radius: 12px; margin-top: 22px; }
+.response-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 13px; }
+.response-table th, .response-table td { padding: 13px 15px; border-bottom: 1px solid #e8eef1; border-right: 1px solid #e8eef1; text-align: left; vertical-align: top; }
+.response-table th { position: sticky; top: 0; background: #f1f6f8; color: #183b4b; font-weight: 700; z-index: 1; }
+.response-table tbody tr:hover { background: #f8fbfc; }
+.editable-cell { cursor: pointer; }
+.editable-cell:hover { background: #eaf5f1; outline: 1px solid #23866b; }
+.cell-editor { display: flex; gap: 5px; min-width: 220px; }
+.cell-editor input { min-width: 100px; width: 100%; }
+.audit-section { margin-top: 35px; }
+.audit-card { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 16px; border: 1px solid #e1e9ed; border-radius: 10px; margin-bottom: 10px; background: #fff; }
+.audit-card p { margin: 5px 0; font-size: 13px; }
+.audit-card small { color: #71828b; }
+.audit-operation { margin-left: 10px; font-size: 11px; font-weight: 700; color: #18765d; }
+@media (max-width: 650px) { .audit-card { align-items: flex-start; flex-direction: column; } }
