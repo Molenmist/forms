@@ -232,6 +232,29 @@ function App() {
         }
       />
       <Route
+        path="/responses/:id"
+        element={
+           session ? (
+              profile ? (
+                 <Responses
+                    session={session}
+                    profile={profile}
+                 />
+              ) : (
+                 <NoRole
+                    message={
+                       profileLoading
+                          ? "Checking your assigned role…"
+                          : profileError
+                    }
+                 />
+              )
+           ) : (
+              <Login />
+           )
+         }
+      />
+      <Route
         path="*"
         element={
           session ? (
