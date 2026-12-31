@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import Responses from "./Responses";
 import {
   Link,
   Route,
@@ -244,6 +245,29 @@ function App() {
           )
         }
       />
+      <Route
+      path="/responses/:id"
+      element={
+         session ? (
+            profile ? (
+               <Responses
+                  session={session}
+                  profile={profile}
+               />
+            ) : (
+               <NoRole
+                  message={
+                     profileLoading
+                        ? "Checking your assigned role…"
+                        : profileError
+                  }
+               />
+            )
+         ) : (
+            <Login />
+         )
+      }
+    />
     </Routes>
   );
 }
