@@ -569,6 +569,14 @@ function Dashboard({ session, profile }) {
           >
             <LogOut size={17} />
           </button>
+                
+          <Link
+            className="icon-btn"
+            title="View responses"
+            to={`/responses/${form.id}`}
+          >
+            <FileText size={17} />
+          </Link>
         </div>
       </header>
 
@@ -610,6 +618,14 @@ function Dashboard({ session, profile }) {
               <button className="secondary" onClick={cleanDuplicates}>
                 <Copy size={14} /> Clean duplicates
               </button>
+                
+              <Link
+                className="icon-btn"
+                title="View responses"
+                to={`/responses/${form.id}`}
+              >
+                <FileText size={17} />
+              </Link>
             )}
             <div className="search">
               <Search size={16} />
@@ -669,6 +685,13 @@ function Dashboard({ session, profile }) {
                   >
                     <Copy size={17} />
                   </button>
+                    <Link
+                      className="icon-btn"
+                      title="View responses"
+                      to={`/responses/${form.id}`}
+                    >
+                      <FileText size={17} />
+                    </Link>
                   <a
                     className="icon-btn"
                     title="Open public form"
@@ -685,6 +708,14 @@ function Dashboard({ session, profile }) {
                   >
                     <Download size={17} />
                   </button>
+                  <Link
+                    className="icon-btn"
+                    title="View responses"
+                    to={`/responses/${form.id}`}
+                  >
+                    <FileText size={17} />
+                  </Link>
+                  
                   {admin && (
                     <Link
                       className="icon-btn"
@@ -702,6 +733,15 @@ function Dashboard({ session, profile }) {
                     >
                       <Trash2 size={17} />
                     </button>
+                
+                    <Link
+                      className="icon-btn"
+                      title="View responses"
+                      to={`/responses/${form.id}`}
+                    >
+                      <FileText size={17} />
+                    </Link>
+                
                   )}
                 </div>
               </article>
