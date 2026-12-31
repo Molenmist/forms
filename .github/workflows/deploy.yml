@@ -10,7 +10,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: Supa
+    environment: Actions
 
     steps:
       - name: Checkout repository
